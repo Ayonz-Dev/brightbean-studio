@@ -1,0 +1,28 @@
+{
+  "name": "Brightbean Studio",
+  "install": "bash .cursor/install.sh",
+  "start": "bash .cursor/start.sh",
+  "terminals": [
+    {
+      "name": "web",
+      "command": "source .venv/bin/activate && python manage.py runserver 0.0.0.0:8000",
+      "description": "Django development server on http://localhost:8000"
+    },
+    {
+      "name": "worker",
+      "command": "source .venv/bin/activate && python manage.py process_tasks",
+      "description": "django-background-tasks worker (publishing, analytics, inbox jobs)"
+    },
+    {
+      "name": "tailwind",
+      "command": "cd theme/static_src && npm run start",
+      "description": "Tailwind CSS watcher that rebuilds theme/static/css/dist/styles.css"
+    }
+  ],
+  "ports": [
+    {
+      "name": "web",
+      "port": 8000
+    }
+  ]
+}
